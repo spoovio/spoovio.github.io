@@ -159,3 +159,13 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
 @media (min-width:600px) and (max-width:1199px){
   .slider>.tile{flex:0 0 46%}
 }
+
+/* covers fade in once loaded (only when JavaScript runs, so they never stay hidden) */
+.js .cover img{opacity:0;transition:opacity .35s ease}
+.js .cover img.ok{opacity:1}
+@media (prefers-reduced-motion:reduce){.js .cover img{transition:none}}
+
+/* partner logos: shown as clean white marks on the dark cells, black on hover */
+.plogo{flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
+.plogo img{display:block;max-width:100%;max-height:36px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.88;transition:opacity .2s}
+.plink:hover .plogo img,.plink:focus-visible .plogo img{filter:brightness(0);opacity:1}
