@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Spoovio site builder.
+
+Regenerates the project lists inside index.html and portfolio/index.html
+from tools/projects.json. Only the parts between the
+<!-- build:NAME --> ... <!-- /build:NAME --> markers are rewritten;
+everything else in the HTML is yours to edit by hand.
+
+Usage (from the repository root):
+    python3 tools/build.py                    # rebuild the project lists
+    python3 tools/build.py --download-covers  # also fetch missing cover images
+
+Needs only Python 3 (no packages).
+"""
+import html
+import json
+import re
+import sys
+import urllib.request
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'tools' / 'projects.json'
+COVERS = ROOT / 'assets' / 'covers'
+
+KINDS = [  # id, filter label, group title, group description, lowercase tag
+    ('design', 'Design', 'Graphic Design',
+     'Graphic design & visual storytelling that turns reporting, data, and ideas into clear, compelling visuals.'),
+    ('web', 'Web', 'Web Design & Development',
+     'Web design and development for news platforms, interactive stories, and accessible digital experiences.'),
+    ('video', 'Video', 'Video Production',
+     'Podcast and video production that brings journalism to life across screens and sound.'),
+    ('podcast', 'Podcast', 'Podcast Production',
+     'Podcast and video production that brings journalism to life across screens and sound.'),
+]
+HOME_SLOTS = ['c6 r4', 'c3 r4', 'c3 r4', 'c4 r3', 'c4 r3', 'c4 r3']
+ICON = ('<svg class="ph" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"></rect>'
+        '<circle cx="9" cy="10" r="1.8"></circle><path d="M21 16l-5-5-9 9"></path></svg>')
+
+e = lambda s: html.escape(s, quote=True)
+
+
+def domain(url):
+    host = urlparse(url).netloc
+    return host[4:] if host.startswith('www.') else host
+
+
+def tile(p, cls, prefix, show_kind, attrs=''):
+    client = p.get('client') or domain(p['url'])
+    kind = f'<span class="kind">{p["kind"]}</span> · ' if show_kind else ''
+    img = (f'<img src="{prefix}assets/covers/{e(p["cover"])}" alt="" loading="lazy" decoding="async">'
+           if p.get('cover') else '')
+    return (f'<a class="{cls}" href="{e(p["url"])}" target="_blank" rel="noopener"{attrs}>\n'
+            f'<div class="cover">{ICON}{img}</div>\n'
+            f'<div class="cap"><span class="ext" aria-hidden="true">↗</span>'
+            f'<h3 class="tt clamp">{e(p["title"])}</h3>'
+            f'<div class="meta">{kind}{e(client)}</div>'
+            f'<span class="sr">(opens {e(domain(p["url"]))} in a new tab)</span></div>\n</a>')
+
+
+def counts(projects):
+    c = {'all': len(projects)}
+    for k, *_ in KINDS:
+        c[k] = sum(1 for p in projects if p['kind'] == k)
+    return c
+
+
+def filter_buttons(c):
+    out = []
+    for fid, label in [('all', 'All')] + [(k, l) for k, l, *_ in KINDS]:
+        on = 'true' if fid == 'all' else 'false'
+        out.append(f'<button type="button" class="fb c2 r1 m2" data-filter="{fid}" data-label="{label}" '
+                   f'data-count="{c[fid]}" aria-pressed="{on}">{label} <span class="cnt">{c[fid]}</span></button>')
+    return '\n'.join(out)
+
+
+def dock_options(c):
+    out = []
+    for fid, label in [('all', 'All')] + [(k, l) for k, l, *_ in KINDS]:
+        on = 'true' if fid == 'all' else 'false'
+        out.append(f'<button type="button" class="fopt" data-filter="{fid}" aria-pressed="{on}">'
+                   f'<span>{label}</span><span class="cnt">{c[fid]}</span></button>')
+    return '\n'.join(out)
+
+
+def home_tiles(projects):
+    featured = sorted([p for p in projects if p.get('featured')], key=lambda p: p['featured'])[:6]
+    out = []
+    for i, p in enumerate(featured):
+        cls = 'tile ' + HOME_SLOTS[i] + (' big' if i == 0 else '')
+        out.append(tile(p, cls, '', True, f' data-kind="{p["kind"]}" data-featured="{i + 1}"'))
+    for p in projects:  # the rest stay hidden until a filter asks for them
+        if p in featured:
+            continue
+        out.append(tile(p, 'tile', '', True, f' data-kind="{p["kind"]}" hidden'))
+    return '\n'.join(out)
+
+
+def portfolio_groups(projects):
+    out = []
+    for k, _label, title, desc in KINDS:
+        items = [p for p in projects if p['kind'] == k]
+        if not items:
+            continue
+        out.append(f'<div class="grp" data-kind="{k}">\n<div class="sp full r1"></div>\n'
+                   f'<h2 class="b gs r1 gh"><span class="sq" aria-hidden="true"></span><span>{e(title)}</span>'
+                   f'<span class="gc">{len(items)}</span></h2>\n<p class="b c9 r1 gd">{e(desc)}</p>')
+        out.extend(tile(p, 'tile c3 r3', '../', False) for p in items)
+        out.append('</div>')
+    return '\n'.join(out)
+
+
+SITE = 'https://spoovio.com/'
+ORG_ID = SITE + '#organization'
+SITE_ID = SITE + '#website'
+ORG_DESC = ('Spoovio is a collective of digital creatives and geeks united by a shared passion: our love for journalism. '
+            'We design and produce multimedia journalism—graphics, websites, video, and podcasts—while helping newsrooms '
+            'engage audiences, build memberships, and streamline workflows with custom tools.')
+SERVICES = [
+    ('Multimedia Production', 'Graphic design & visual storytelling, web design and development, podcast and video production.'),
+    ('Audience Engagement', 'Subscription and membership model design, engagement strategies, tools, funnels, and insights.'),
+    ('Web Apps & Micro SaaS', 'Custom web apps to visualise datasets, maps, and editorial insights; internal newsroom tools; automation and dashboards.'),
+]
+TEAM = [('Christos Tsamardas', 'Web Developer'), ('Elli Xypolitaki', 'Podcast Producer'),
+        ('Fanis Kollias', 'Founder & Creative Producer'), ('Joanna Poupaki', 'Multimedia Designer')]
+SAME_AS = ['https://www.instagram.com/spoovioproductions/', 'https://www.linkedin.com/company/spoovio', 'https://twitter.com/spoovio']
+GENRE = {'design': 'Graphic design', 'web': 'Web design and development', 'video': 'Video production', 'podcast': 'Podcast production'}
+
+
+def organization(full=True):
+    org = {'@type': 'Organization', '@id': ORG_ID, 'name': 'Spoovio', 'url': SITE,
+           'logo': {'@type': 'ImageObject', 'url': SITE + 'icon-512.png', 'width': 512, 'height': 512}}
+    if not full:
+        return org
+    org.update({
+        'image': SITE + 'og-image.png',
+        'description': ORG_DESC,
+        'slogan': 'Your partner in journalism',
+        'email': 'hello@spoovio.com',
+        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': 'hello@spoovio.com'},
+        'sameAs': SAME_AS,
+        'knowsAbout': ['Journalism', 'Graphic design', 'Visual storytelling', 'Data visualisation', 'Web design',
+                       'Web development', 'Podcast production', 'Video production', 'Audience engagement',
+                       'Membership models', 'Newsroom tools'],
+        'founder': {'@type': 'Person', 'name': 'Fanis Kollias', 'jobTitle': 'Founder & Creative Producer'},
+        'member': [{'@type': 'OrganizationRole', 'roleName': role,
+                    'member': {'@type': 'Person', 'name': name, 'jobTitle': role}} for name, role in TEAM],
+        'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'description': d,
+                                                          'provider': {'@id': ORG_ID}}} for n, d in SERVICES],
+    })
+    return org
+
+
+def website():
+    return {'@type': 'WebSite', '@id': SITE_ID, 'url': SITE, 'name': 'Spoovio', 'inLanguage': 'en',
+            'publisher': {'@id': ORG_ID}}
+
+
+def ld(graph):
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False, indent=1)
+    return '<script type="application/ld+json">\n' + data.replace('</', '<\\/') + '\n</script>'
+
+
+def meta_of(page_text, name):
+    m = re.search(rf'<meta name="{name}" content="([^"]*)"', page_text)
+    return html.unescape(m.group(1)) if m else ''
+
+
+def home_schema(page_text):
+    title = re.search(r'<title>(.*?)</title>', page_text).group(1)
+    return ld([organization(), website(),
+               {'@type': 'WebPage', '@id': SITE + '#webpage', 'url': SITE, 'name': html.unescape(title),
+                'description': meta_of(page_text, 'description'), 'inLanguage': 'en',
+                'isPartOf': {'@id': SITE_ID}, 'about': {'@id': ORG_ID},
+                'primaryImageOfPage': {'@type': 'ImageObject', 'url': SITE + 'og-image.png'}}])
+
+
+def portfolio_schema(page_text, projects):
+    url = SITE + 'portfolio/'
+    title = re.search(r'<title>(.*?)</title>', page_text).group(1)
+    items = []
+    for i, p in enumerate(projects, 1):
+        work = {'@type': 'CreativeWork', 'name': p['title'], 'url': p['url'], 'genre': GENRE[p['kind']],
+                'creator': {'@id': ORG_ID}}
+        if p.get('client'):
+            work['publisher'] = {'@type': 'Organization', 'name': p['client']}
+        if p.get('cover') and (COVERS / p['cover']).exists():
+            work['image'] = SITE + 'assets/covers/' + p['cover']
+        items.append({'@type': 'ListItem', 'position': i, 'item': work})
+    return ld([organization(full=False), website(),
+               {'@type': 'CollectionPage', '@id': url + '#webpage', 'url': url, 'name': html.unescape(title),
+                'description': meta_of(page_text, 'description'), 'inLanguage': 'en',
+                'isPartOf': {'@id': SITE_ID}, 'about': {'@id': ORG_ID},
+                'breadcrumb': {'@id': url + '#breadcrumb'}, 'mainEntity': {'@id': url + '#projects'}},
+               {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb', 'itemListElement': [
+                   {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE},
+                   {'@type': 'ListItem', 'position': 2, 'name': 'Portfolio', 'item': url}]},
+               {'@type': 'ItemList', '@id': url + '#projects', 'name': 'Spoovio portfolio',
+                'numberOfItems': len(items), 'itemListElement': items}])
+
+
+def write_sitemap():
+    today = date.today().isoformat()
+    urls = [(SITE, '1.0'), (SITE + 'portfolio/', '0.8')]
+    body = ''.join(f'  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n    <priority>{pr}</priority>\n  </url>\n'
+                   for u, pr in urls)
+    (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n',
+                                      encoding='utf-8')
+
+
+def fill(text, name, body):
+    pat = re.compile(rf'(<!-- build:{name} -->)(.*?)(<!-- /build:{name} -->)', re.S)
+    if not pat.search(text):
+        sys.exit(f'marker build:{name} not found')
+    return pat.sub(lambda m: m.group(1) + '\n' + body + '\n' + m.group(3), text)
+
+
+def download_covers(projects):
+    COVERS.mkdir(parents=True, exist_ok=True)
+    for p in projects:
+        dest = COVERS / p.get('cover', '')
+        if not p.get('cover') or not p.get('cover_source') or dest.exists():
+            continue
+        try:
+            req = urllib.request.Request(p['cover_source'], headers={'User-Agent': 'spoovio-build'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                dest.write_bytes(r.read())
+            print('  got', dest.name)
+        except Exception as err:  # keep going; a missing cover shows the placeholder
+            print('  could not fetch', p['cover_source'], '-', err)
+
+
+def main():
+    projects = json.loads(DATA.read_text(encoding='utf-8'))['projects']
+    for p in projects:
+        assert p['kind'] in {k for k, *_ in KINDS}, f'unknown kind: {p["kind"]}'
+    if '--download-covers' in sys.argv:
+        print('Downloading missing covers into assets/covers/ ...')
+        download_covers(projects)
+    c = counts(projects)
+
+    home = ROOT / 'index.html'
+    t = home.read_text(encoding='utf-8')
+    t = fill(t, 'filters', filter_buttons(c))
+    t = fill(t, 'projects', home_tiles(projects))
+    t = fill(t, 'dock', dock_options(c))
+    t = re.sub(r'(data-total>)\d+(<)', rf'\g<1>{c["all"]}\2', t)
+    t = fill(t, 'schema', home_schema(t))
+    home.write_text(t, encoding='utf-8')
+
+    port = ROOT / 'portfolio' / 'index.html'
+    t = port.read_text(encoding='utf-8')
+    t = fill(t, 'filters', filter_buttons(c))
+    t = fill(t, 'groups', portfolio_groups(projects))
+    t = fill(t, 'dock', dock_options(c))
+    t = fill(t, 'schema', portfolio_schema(t, projects))
+    port.write_text(t, encoding='utf-8')
+    write_sitemap()
+    print(f'Built {c["all"]} projects:', ', '.join(f'{k} {c[k]}' for k, *_ in KINDS))
+
+
+if __name__ == '__main__':
+    main()

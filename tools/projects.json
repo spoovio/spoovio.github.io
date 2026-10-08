@@ -1,0 +1,291 @@
+{
+  "_help": "Edit this list, then run: python3 tools/build.py   (kinds: design, web, video, podcast; featured 1-6 = homepage order)",
+  "projects": [
+    {
+      "kind": "design",
+      "title": "Rearming Europe",
+      "client": "Investigate Europe and Reporters United",
+      "url": "https://www.investigate-europe.eu/themes/investigations/rearming-europe",
+      "cover": "Rearm-cover.jpg",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/10/Rearm-cover.jpg",
+      "featured": 1
+    },
+    {
+      "kind": "design",
+      "title": "European universities struggle to cut out Israeli research partners",
+      "client": "Reporters United and Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/revealed-european-universities-struggle-to-cut-out-israeli-research-partners",
+      "cover": "IE-Universities-Israel-1-1.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-Universities-Israel-1-1.webp",
+      "featured": 3
+    },
+    {
+      "kind": "design",
+      "title": "Top EU judges financial holdings raise troubling questions",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/top-eu-judges-financial-holdings-raise-troubling-questions",
+      "cover": "IE-COURT_OF_JUSTICE-COVER-V1-2.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-COURT_OF_JUSTICE-COVER-V1-2.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Made in Spain: Surveillance tech banned in EU booms in India",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/made-in-spain-surveillance-tech-banned-in-eu-booms-in-india",
+      "cover": "IE-SURVEILLANCE-HERTA.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-SURVEILLANCE-HERTA.webp"
+    },
+    {
+      "kind": "design",
+      "title": "How Big Tech wrote secrecy into EU law to hide data centres’ environmental toll",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/big-tech-data-centres-secrecy-eu-law-environment-footprint",
+      "cover": "IE-DATA_CENTERS_2b.jpg",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/04/IE-DATA_CENTERS_2b.jpg"
+    },
+    {
+      "kind": "design",
+      "title": "Blocked in Europe, deployed abroad: The facial recognition system monitoring Brazil’s schoolchildren",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/facial-recognition-software-ai-europe-brazil-school-children",
+      "cover": "IE-AI20Exports-STORY2001-Cover-03.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/03/IE-AI20Exports-STORY2001-Cover-03.webp"
+    },
+    {
+      "kind": "design",
+      "title": "AI chatbots lure vulnerable gamblers to unlicensed betting websites",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/ai-chatbots-lure-vulnerable-gamblers-unlicensed-betting-websites",
+      "cover": "IE-GAMBLING_02-STORY-01-COVER202.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/03/IE-GAMBLING_02-STORY-01-COVER202.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Europe’s toxic landfill crisis exposed in groundbreaking mapping project",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/europes-toxic-landfill-crisis-exposed-in-groundbreaking-mapping-project",
+      "cover": "IE-Landiflls.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/12/IE-Landiflls.webp"
+    },
+    {
+      "kind": "design",
+      "title": "How an alleged criminal network set a trap for thousands of Europeans to fall for ‘fake’ investments and raked in millions",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/themes/investigations/-scam-europe",
+      "cover": "IE-Call-centers.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/12/IE-Call-centers.webp"
+    },
+    {
+      "kind": "design",
+      "title": "European Defence Fund millions benefiting Israeli state-owned drone manufacturer",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/european-defence-fund-millions-benefiting-israeli-state-owned-drone-manufacturer",
+      "cover": "IE-RU-Drones-Cover.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/12/IE-RU-Drones-Cover.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Shady bets: How Europe’s gambling industry spun out of control",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/themes/investigations/shady-bets-europe-gambling-industry",
+      "cover": "Shady-Bets.jpg",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/06/Shady-Bets.jpg"
+    },
+    {
+      "kind": "design",
+      "title": "France spearheads member state campaign to dilute European AI regulation",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/france-spearheads-member-state-campaign-dilute-european-artificial-intelligence-regulation",
+      "cover": "AI.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/01/AI.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Arming the world: Rheinmetall’s secretive ammunition factory program",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/arming-the-world-rheinmetalls-secretive-ammunition-factory-program",
+      "cover": "Rheinmetall.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2024/12/Rheinmetall.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Clean Energy Frontier project",
+      "client": "Climate Home News",
+      "url": "https://www.climatechangenews.com/project_category/clean-energy-frontier/",
+      "cover": "Illustration-for-the-second-round-of-Clean-Energy-Frontier-project.png",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2024/08/Illustration-for-the-second-round-of-Clean-Energy-Frontier-project.png"
+    },
+    {
+      "kind": "design",
+      "title": "Unmasking Foreclosure Beneficiaries",
+      "client": "Reporters United",
+      "url": "https://www.reportersunited.gr/13302/pillar-eurobank-pleistiriasmoi/",
+      "cover": "Unmasking-Foreclosure-Beneficiaries.png",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2024/07/Unmasking-Foreclosure-Beneficiaries.png"
+    },
+    {
+      "kind": "design",
+      "title": "Shades of green hydrogen: EU demand set to transform Namibia",
+      "client": "Climate Home News",
+      "url": "https://www.climatechangenews.com/2023/11/15/green-hydrogen-namibia-europe-japan-tax-biodiversity-impacts/",
+      "cover": "H2-Namibia.jpg",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/11/H2-Namibia.jpg"
+    },
+    {
+      "kind": "design",
+      "title": "Gerapetritis and TERNA: The Nexus Behind Greece’s Railway Revamp",
+      "client": "Reporters United",
+      "url": "https://www.reportersunited.gr/11072/tempi-terna-gerapetritis/",
+      "cover": "Railway.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/12/Railway.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Western traders are moving Russia-linked oil at sea – ecological risks are rising",
+      "client": "Investigate Europe & Reporters United",
+      "url": "https://www.investigate-europe.eu/en/posts/western-traders-russia-ship-to-ship-oil-transfers-ecological-risks",
+      "cover": "Western-traders-are-moving-Russia-linked-oil-at-sea-ecological-risks-are-rising.jpg",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/07/Western-traders-are-moving-Russia-linked-oil-at-sea-ecological-risks-are-rising.jpg"
+    },
+    {
+      "kind": "design",
+      "title": "Greek Mafia: Organized crime by law",
+      "client": "Reporters United",
+      "url": "https://www.reportersunited.gr/10077/greek-police-mafia-bakogiannis/",
+      "cover": "Greek-Mafia.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/12/Greek-Mafia.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Small old Europe in a crowded young world",
+      "client": "Reporters United",
+      "url": "https://www.reportersunited.gr/10447/dimographiko-evropi/",
+      "cover": "Small-old-Europe.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/12/Small-old-Europe.webp"
+    },
+    {
+      "kind": "design",
+      "title": "Goodbye Green Deal",
+      "client": "Reporters United",
+      "url": "https://www.reportersunited.gr/10425/green-deal-lng/",
+      "cover": "LNG.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/12/LNG.webp"
+    },
+    {
+      "kind": "web",
+      "title": "New website for Climate Home News with paywall and ads",
+      "client": "Climate Home News",
+      "url": "https://www.climatechangenews.com",
+      "cover": "CHN.png",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/12/CHN.png",
+      "featured": 2
+    },
+    {
+      "kind": "web",
+      "title": "The Forever Pollution Project",
+      "client": "Arena for Journalism in Europe",
+      "url": "https://foreverpollution.eu",
+      "cover": "FPP.png",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/01/FPP.png",
+      "featured": 6
+    },
+    {
+      "kind": "web",
+      "title": "Crafting the MedMA Policy Hub’s Platform",
+      "client": "Mediterranean Migration and Asylum Policy Hub (MedMA)",
+      "url": "https://med-ma.eu",
+      "cover": "Mediterranean-Migration-and-Asylum-Policy-Hub.png",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2024/02/Mediterranean-Migration-and-Asylum-Policy-Hub.png"
+    },
+    {
+      "kind": "web",
+      "title": "New website for SIRAJ in English and Arabic",
+      "client": "Syrian Investigative Reporting for Accountability Journalism",
+      "url": "https://sirajsy.net",
+      "cover": "SIRAJ.png",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/12/SIRAJ.png"
+    },
+    {
+      "kind": "web",
+      "title": "Designing the Digital Hub for We Need Books",
+      "client": "We Need Books",
+      "url": "https://weneedbooks.org",
+      "cover": "We-need-books.png",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/06/We-need-books.png"
+    },
+    {
+      "kind": "video",
+      "title": "Drowning in Lies - Pylos shipwreck",
+      "client": "",
+      "url": "https://www.youtube.com/watch?v=hBa-qdNhl0o",
+      "cover": "yt-hBa-qdNhl0o.jpg",
+      "cover_source": "https://i.ytimg.com/vi/hBa-qdNhl0o/hqdefault.jpg",
+      "featured": 5
+    },
+    {
+      "kind": "video",
+      "title": "Greek Government: “A strict but fair migration policy”",
+      "client": "",
+      "url": "https://www.youtube.com/watch?v=N_P7lzPyliw",
+      "cover": "yt-N_P7lzPyliw.jpg",
+      "cover_source": "https://i.ytimg.com/vi/N_P7lzPyliw/hqdefault.jpg"
+    },
+    {
+      "kind": "video",
+      "title": "«Είναι ρατσισμός;» - Trailer",
+      "client": "",
+      "url": "https://www.youtube.com/watch?v=Pqc-p3EuJkQ",
+      "cover": "yt-Pqc-p3EuJkQ.jpg",
+      "cover_source": "https://i.ytimg.com/vi/Pqc-p3EuJkQ/hqdefault.jpg"
+    },
+    {
+      "kind": "video",
+      "title": "Bringing a refugee story to its true protagonists",
+      "client": "",
+      "url": "https://www.youtube.com/watch?v=aaa4H_ZKkgk",
+      "cover": "yt-aaa4H_ZKkgk.jpg",
+      "cover_source": "https://i.ytimg.com/vi/aaa4H_ZKkgk/hqdefault.jpg"
+    },
+    {
+      "kind": "video",
+      "title": "Last in Line - Solomon MAG Publication",
+      "client": "Solomon",
+      "url": "https://www.youtube.com/watch?v=dfnRHYpbYZo",
+      "cover": "yt-dfnRHYpbYZo.jpg",
+      "cover_source": "https://i.ytimg.com/vi/dfnRHYpbYZo/hqdefault.jpg"
+    },
+    {
+      "kind": "video",
+      "title": "Responsible Journalism for everyone",
+      "client": "",
+      "url": "https://www.youtube.com/watch?v=5FV1APwctqs",
+      "cover": "yt-5FV1APwctqs.jpg",
+      "cover_source": "https://i.ytimg.com/vi/5FV1APwctqs/hqdefault.jpg"
+    },
+    {
+      "kind": "podcast",
+      "title": "Backlight",
+      "client": "Lighthouse Reports",
+      "url": "https://www.lighthousereports.com/backlight/",
+      "cover": "Backlight-1.jpg",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2024/02/Backlight-1.jpg",
+      "featured": 4
+    },
+    {
+      "kind": "podcast",
+      "title": "Labour Park",
+      "client": "COMM’ON",
+      "url": "https://open.spotify.com/show/6taBmyua7kxT1SakYmCn83",
+      "cover": "Parko-ergatias.webp",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/12/Parko-ergatias.webp"
+    },
+    {
+      "kind": "podcast",
+      "title": "The Good Thief",
+      "client": "Kaleidoscope",
+      "url": "https://www.k-scope.com/thegoodthief",
+      "cover": "TheGoodThiefPaleokostas.jpg",
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/01/TheGoodThiefPaleokostas.jpg"
+    }
+  ]
+}
