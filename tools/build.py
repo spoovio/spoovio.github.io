@@ -48,10 +48,12 @@ def domain(url):
     return host[4:] if host.startswith('www.') else host
 
 
-def tile(p, cls, prefix, show_kind, attrs=''):
+def tile(p, cls, prefix, show_kind, attrs='', eager=False, priority=False):
     client = p.get('client') or domain(p['url'])
     kind = f'<span class="kind">{p["kind"]}</span> · ' if show_kind else ''
-    img = (f'<img src="{prefix}assets/covers/{e(p["cover"])}" alt="" loading="lazy" decoding="async">'
+    load = 'eager' if eager else 'lazy'
+    prio = ' fetchpriority="high"' if priority else ''
+    img = (f'<img src="{prefix}assets/covers/{e(p["cover"])}" alt="" loading="{load}" decoding="async"{prio}>'
            if p.get('cover') else '')
     return (f'<a class="{cls}" href="{e(p["url"])}" target="_blank" rel="noopener"{attrs}>\n'
             f'<div class="cover">{ICON}{img}</div>\n'
@@ -68,18 +70,24 @@ def counts(projects):
     return c
 
 
+def active_kinds(c):
+    return [(k, l) for k, l, *_ in KINDS if c.get(k)]
+
+
 def filter_buttons(c):
     out = []
-    for fid, label in [('all', 'All')] + [(k, l) for k, l, *_ in KINDS]:
+    kinds = active_kinds(c)
+    for fid, label in [('all', 'All')] + kinds:
         on = 'true' if fid == 'all' else 'false'
         out.append(f'<button type="button" class="fb c2 r1 m2" data-filter="{fid}" data-label="{label}" '
                    f'data-count="{c[fid]}" aria-pressed="{on}">{label} <span class="cnt">{c[fid]}</span></button>')
+    out += ['<div class="sp c2 r1"></div>'] * (4 - len(kinds))  # keep the row 12 columns wide
     return '\n'.join(out)
 
 
 def dock_options(c):
     out = []
-    for fid, label in [('all', 'All')] + [(k, l) for k, l, *_ in KINDS]:
+    for fid, label in [('all', 'All')] + active_kinds(c):
         on = 'true' if fid == 'all' else 'false'
         out.append(f'<button type="button" class="fopt" data-filter="{fid}" aria-pressed="{on}">'
                    f'<span>{label}</span><span class="cnt">{c[fid]}</span></button>')
@@ -91,7 +99,7 @@ def home_tiles(projects):
     out = []
     for i, p in enumerate(featured):
         cls = 'tile ' + HOME_SLOTS[i] + (' big' if i == 0 else '')
-        out.append(tile(p, cls, '', True, f' data-kind="{p["kind"]}" data-featured="{i + 1}"'))
+        out.append(tile(p, cls, '', True, f' data-kind="{p["kind"]}" data-featured="{i + 1}"', eager=True, priority=(i == 0)))
     for p in projects:  # the rest stay hidden until a filter asks for them
         if p in featured:
             continue
@@ -100,7 +108,7 @@ def home_tiles(projects):
 
 
 def portfolio_groups(projects):
-    out = []
+    out, first_group = [], True
     for k, _label, title, desc in KINDS:
         items = [p for p in projects if p['kind'] == k]
         if not items:
@@ -108,10 +116,11 @@ def portfolio_groups(projects):
         out.append(f'<div class="grp" data-kind="{k}">\n<div class="sp full r1"></div>\n'
                    f'<h2 class="b gs r1 gh"><span class="sq" aria-hidden="true"></span><span>{e(title)}</span>'
                    f'<span class="gc">{len(items)}</span></h2>\n<p class="b c9 r1 gd">{e(desc)}</p>')
-        out.extend(tile(p, 'tile c3 r3', '../', False) for p in items)
+        # the first row of covers is on screen straight away, so load it immediately
+        out.extend(tile(p, 'tile c3 r3', '../', False, eager=first_group and n < 4) for n, p in enumerate(items))
         out.append('</div>')
+        first_group = False
     return '\n'.join(out)
-
 
 SITE = 'https://spoovio.com/'
 ORG_ID = SITE + '#organization'
@@ -235,7 +244,7 @@ def download_covers(projects):
 
 
 def main():
-    projects = json.loads(DATA.read_text(encoding='utf-8'))['projects']
+    projects = [p for p in json.loads(DATA.read_text(encoding='utf-8'))['projects'] if not p.get('hidden')]
     for p in projects:
         assert p['kind'] in {k for k, *_ in KINDS}, f'unknown kind: {p["kind"]}'
     if '--download-covers' in sys.argv:
@@ -260,7 +269,7 @@ def main():
     t = fill(t, 'schema', portfolio_schema(t, projects))
     port.write_text(t, encoding='utf-8')
     write_sitemap()
-    print(f'Built {c["all"]} projects:', ', '.join(f'{k} {c[k]}' for k, *_ in KINDS))
+    print(f'Built {c["all"]} projects:', ', '.join(f'{k} {c[k]}' for k, *_ in KINDS if c[k]))
 
 
 if __name__ == '__main__':

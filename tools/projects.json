@@ -1,5 +1,5 @@
 {
-  "_help": "Edit this list, then run: python3 tools/build.py   (kinds: design, web, video, podcast; featured 1-6 = homepage order)",
+  "_help": "Edit this list, then run: python3 tools/build.py   (kinds: design, web, video, podcast; featured 1-6 = homepage order; \"hidden\": true keeps a project out of the site)",
   "projects": [
     {
       "kind": "design",
@@ -33,7 +33,8 @@
       "client": "Investigate Europe",
       "url": "https://www.investigate-europe.eu/posts/made-in-spain-surveillance-tech-banned-in-eu-booms-in-india",
       "cover": "IE-SURVEILLANCE-HERTA.webp",
-      "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-SURVEILLANCE-HERTA.webp"
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-SURVEILLANCE-HERTA.webp",
+      "featured": 5
     },
     {
       "kind": "design",
@@ -220,7 +221,7 @@
       "url": "https://www.youtube.com/watch?v=hBa-qdNhl0o",
       "cover": "yt-hBa-qdNhl0o.jpg",
       "cover_source": "https://i.ytimg.com/vi/hBa-qdNhl0o/hqdefault.jpg",
-      "featured": 5
+      "hidden": true
     },
     {
       "kind": "video",
@@ -228,7 +229,8 @@
       "client": "",
       "url": "https://www.youtube.com/watch?v=N_P7lzPyliw",
       "cover": "yt-N_P7lzPyliw.jpg",
-      "cover_source": "https://i.ytimg.com/vi/N_P7lzPyliw/hqdefault.jpg"
+      "cover_source": "https://i.ytimg.com/vi/N_P7lzPyliw/hqdefault.jpg",
+      "hidden": true
     },
     {
       "kind": "video",
@@ -236,7 +238,8 @@
       "client": "",
       "url": "https://www.youtube.com/watch?v=Pqc-p3EuJkQ",
       "cover": "yt-Pqc-p3EuJkQ.jpg",
-      "cover_source": "https://i.ytimg.com/vi/Pqc-p3EuJkQ/hqdefault.jpg"
+      "cover_source": "https://i.ytimg.com/vi/Pqc-p3EuJkQ/hqdefault.jpg",
+      "hidden": true
     },
     {
       "kind": "video",
@@ -244,7 +247,8 @@
       "client": "",
       "url": "https://www.youtube.com/watch?v=aaa4H_ZKkgk",
       "cover": "yt-aaa4H_ZKkgk.jpg",
-      "cover_source": "https://i.ytimg.com/vi/aaa4H_ZKkgk/hqdefault.jpg"
+      "cover_source": "https://i.ytimg.com/vi/aaa4H_ZKkgk/hqdefault.jpg",
+      "hidden": true
     },
     {
       "kind": "video",
@@ -252,7 +256,8 @@
       "client": "Solomon",
       "url": "https://www.youtube.com/watch?v=dfnRHYpbYZo",
       "cover": "yt-dfnRHYpbYZo.jpg",
-      "cover_source": "https://i.ytimg.com/vi/dfnRHYpbYZo/hqdefault.jpg"
+      "cover_source": "https://i.ytimg.com/vi/dfnRHYpbYZo/hqdefault.jpg",
+      "hidden": true
     },
     {
       "kind": "video",
@@ -260,7 +265,8 @@
       "client": "",
       "url": "https://www.youtube.com/watch?v=5FV1APwctqs",
       "cover": "yt-5FV1APwctqs.jpg",
-      "cover_source": "https://i.ytimg.com/vi/5FV1APwctqs/hqdefault.jpg"
+      "cover_source": "https://i.ytimg.com/vi/5FV1APwctqs/hqdefault.jpg",
+      "hidden": true
     },
     {
       "kind": "podcast",
