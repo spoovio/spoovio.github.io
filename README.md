@@ -46,3 +46,5 @@ Only the parts between `<!-- build:… -->` markers are rewritten by the build.
 ## Fetch the old cover images (once, before the old hosting is cancelled)
 
     python3 tools/build.py --download-covers
+
+Published on Codeberg Pages.
