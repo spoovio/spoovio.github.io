@@ -9,7 +9,19 @@
 
   /* Covers: if an image file is missing, fall back to the hatched placeholder. */
   $$('.cover img').forEach(function (img) {
+    var ok = function () { img.classList.add('ok'); };
     var fail = function () { img.remove(); };
+    if (img.complete) { if (img.naturalWidth) { ok(); } else { fail(); } }
+    else { img.addEventListener('load', ok); img.addEventListener('error', fail); }
+  });
+
+  /* Partner logos: if a logo file is missing, show the partner's name instead. */
+  $$('.plogo img').forEach(function (img) {
+    var fail = function () {
+      var name = img.closest('a').querySelector('.pname');
+      img.parentNode.remove();
+      if (name) { name.classList.remove('sr'); }
+    };
     if (img.complete && img.naturalWidth === 0) { fail(); } else { img.addEventListener('error', fail); }
   });
 
