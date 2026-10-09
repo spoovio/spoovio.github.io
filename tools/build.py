@@ -99,7 +99,7 @@ def home_tiles(projects):
     out = []
     for i, p in enumerate(featured):
         cls = 'tile ' + HOME_SLOTS[i] + (' big' if i == 0 else '')
-        out.append(tile(p, cls, '', True, f' data-kind="{p["kind"]}" data-featured="{i + 1}"', eager=True, priority=(i == 0)))
+        out.append(tile(p, cls, '', True, f' data-kind="{p["kind"]}" data-featured="{i + 1}"'))
     for p in projects:  # the rest stay hidden until a filter asks for them
         if p in featured:
             continue
@@ -117,7 +117,7 @@ def portfolio_groups(projects):
                    f'<h2 class="b gs r1 gh"><span class="sq" aria-hidden="true"></span><span>{e(title)}</span>'
                    f'<span class="gc">{len(items)}</span></h2>\n<p class="b c9 r1 gd">{e(desc)}</p>')
         # the first row of covers is on screen straight away, so load it immediately
-        out.extend(tile(p, 'tile c3 r3', '../', False, eager=first_group and n < 4) for n, p in enumerate(items))
+        out.extend(tile(p, 'tile c3 r3', '../', False) for p in items)
         out.append('</div>')
         first_group = False
     return '\n'.join(out)
@@ -221,6 +221,15 @@ def write_sitemap():
                                       encoding='utf-8')
 
 
+def inline_css():
+    """assets/css/style.css is the source; it is copied into each page so the first paint needs no extra request."""
+    css = (ROOT / 'assets' / 'css' / 'style.css').read_text(encoding='utf-8')
+    css = css.replace('url(../fonts/', 'url(/assets/fonts/')
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)          # drop comments
+    css = re.sub(r'\s*\n\s*', '\n', css).strip()
+    return '<style>\n' + css + '\n</style>'
+
+
 def fill(text, name, body):
     pat = re.compile(rf'(<!-- build:{name} -->)(.*?)(<!-- /build:{name} -->)', re.S)
     if not pat.search(text):
@@ -258,6 +267,7 @@ def main():
     t = fill(t, 'projects', home_tiles(projects))
     t = fill(t, 'dock', dock_options(c))
     t = re.sub(r'(data-total>)\d+(<)', rf'\g<1>{c["all"]}\2', t)
+    t = fill(t, 'css', inline_css())
     t = fill(t, 'schema', home_schema(t))
     home.write_text(t, encoding='utf-8')
 
@@ -266,6 +276,7 @@ def main():
     t = fill(t, 'filters', filter_buttons(c))
     t = fill(t, 'groups', portfolio_groups(projects))
     t = fill(t, 'dock', dock_options(c))
+    t = fill(t, 'css', inline_css())
     t = fill(t, 'schema', portfolio_schema(t, projects))
     port.write_text(t, encoding='utf-8')
     write_sitemap()
