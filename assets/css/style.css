@@ -128,7 +128,6 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
   .g>.m1{grid-column:span 1}
   .g>.m2,.grp>.m2{grid-column:span 2}
   .g>.sp,.grp>.sp{display:none}
-  .dbr{display:none}
   .b,.cell,.tile,.fb{border:1px solid #262626;margin:0 -1px -1px 0}
   .h1{font-size:clamp(56px,16vw,150px)}
   .h1p{font-size:clamp(48px,14vw,120px)}
@@ -167,5 +166,5 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
 
 /* partner logos: shown as clean white marks on the dark cells, black on hover */
 .plogo{flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
-.plogo img{display:block;max-width:100%;max-height:65px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.88;transition:opacity .2s}
+.plogo img{display:block;max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.88;transition:opacity .2s}
 .plink:hover .plogo img,.plink:focus-visible .plogo img{filter:brightness(0);opacity:1}
