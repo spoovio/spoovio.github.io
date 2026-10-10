@@ -120,6 +120,7 @@
   function setMenu(open, restoreFocus) {
     menuOpen = open;
     menu.hidden = !open;
+    if (!open) { closeDrops(); }
     fab.setAttribute('aria-expanded', String(open));
     fab.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.documentElement.classList.toggle('lock', open);
@@ -135,25 +136,28 @@
     $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false, false); }); });
   }
 
-  /* ---------- "products" dropdown in the top bar ---------- */
-  var ddb = $('.ddb'), ddp = $('#products-menu');
-  function setDrop(open) {
-    if (!ddb) { return; }
-    ddb.setAttribute('aria-expanded', String(open));
-    ddp.hidden = !open;
-  }
-  if (ddb && ddp) {
-    ddb.addEventListener('click', function () { setDrop(ddb.getAttribute('aria-expanded') !== 'true'); });
-    document.addEventListener('click', function (e) { if (!e.target.closest('.dd')) { setDrop(false); } });
-    ddb.parentNode.addEventListener('focusout', function (e) {
-      if (!e.relatedTarget || !ddb.parentNode.contains(e.relatedTarget)) { setDrop(false); }
-    });
-    $$('a', ddp).forEach(function (a) { a.addEventListener('click', function () { setDrop(false); }); });
+  /* ---------- "products" dropdowns (top bar and full-screen menu) ---------- */
+  var drops = $$('.dd, .mdd').map(function (w) {
+    var btn = $('button[aria-controls]', w), panel = $('#' + btn.getAttribute('aria-controls'));
+    var set = function (open) { btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
+    btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+    w.addEventListener('focusout', function (e) { if (!e.relatedTarget || !w.contains(e.relatedTarget)) { set(false); } });
+    $$('a', panel).forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    return { w: w, btn: btn, panel: panel, set: set };
+  });
+  document.addEventListener('click', function (e) {
+    drops.forEach(function (d) { if (!d.w.contains(e.target)) { d.set(false); } });
+  });
+  function closeDrops() {
+    var was = null;
+    drops.forEach(function (d) { if (!d.panel.hidden) { was = d; } d.set(false); });
+    return was;
   }
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') { return; }
-    if (ddp && !ddp.hidden) { setDrop(false); ddb.focus(); return; }
+    var d = closeDrops();
+    if (d) { d.btn.focus(); return; }
     if (menuOpen) { setMenu(false, true); }
     else if (fpanel && !fpanel.hidden) { closeDock(); fbtn.focus(); }
   });
