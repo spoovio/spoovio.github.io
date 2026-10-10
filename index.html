@@ -175,6 +175,34 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
 .plogo{flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
 .plogo img{display:block;max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.88;transition:opacity .2s}
 .plink:hover .plogo img,.plink:focus-visible .plogo img{filter:brightness(0);opacity:1}
+.dd{position:relative;display:flex}
+.ddb{flex:1;width:100%;gap:6px;padding:0;cursor:pointer;font:inherit;border:0;border-left:1px solid #262626;border-top:1px solid #262626}
+.ddb:hover,.ddb[aria-expanded="true"]{background:#4BF58E;color:#0B0B0B}
+.car{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;transition:transform .15s}
+.ddb[aria-expanded="true"] .car{transform:rotate(180deg)}
+.ddp{position:absolute;top:100%;left:0;z-index:45;width:240px;display:flex;flex-direction:column;background:#101010;border:1px solid #4BF58E;animation:drop .15s ease-out}
+.ddi{display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;padding:0 18px;text-decoration:none;color:#E8E8E8;font-family:'Spline Sans Mono',monospace;font-size:13px}
+.ddi+.ddi{border-top:1px solid #262626}
+a.ddi{font-weight:700}
+a.ddi:hover,a.ddi:focus-visible{background:#4BF58E;color:#0B0B0B}
+a.ddi:focus-visible{outline-offset:-3px}
+.ddx{color:#8A8A8A}
+a.ddi:hover .ddx{color:#0B0B0B}
+.ddi.soon{color:#8A8A8A;cursor:default;user-select:none}
+.mx{margin-left:auto;font-size:24px;color:#8A8A8A}
+.mi:hover .mx{color:#0B0B0B}
+.mi.soon{color:#8A8A8A;font-weight:400;cursor:default}
+.mi.soon:hover{background:#101010;color:#8A8A8A}
+.mi.soon:hover .n{color:#8A8A8A}
+@media (prefers-reduced-motion:reduce){.ddp{animation:none}}
+@media (max-width:1199px){
+#site-header>nav{display:grid !important;grid-column:span 4;grid-template-columns:repeat(5,minmax(0,1fr))}
+#site-header>nav>*{grid-column:auto}
+#site-header>nav .cell{font-size:clamp(11px,3.1vw,13px) !important}
+.ddb{border:1px solid #262626;margin:0 -1px -1px 0}
+.ddp{left:50%;transform:translateX(-50%);animation:none}
+}
+@media (max-width:599px){.ddb{flex-direction:column;gap:5px}}
 </style>
 <!-- /build:css -->
 <script src="assets/js/site.js" defer></script>
@@ -340,10 +368,17 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
 <!-- header row -->
 <header id="site-header" class="g">
 <a href="./" class="cell c3" aria-label="Spoovio home" style="justify-content: flex-start; padding: 0 24px; gap: 10px; font-family: 'Spline Sans Mono', monospace; font-weight: 700; font-size: 22px; letter-spacing: -0.03em"><span class="logo">spoovio<span class="bar" aria-hidden="true"></span></span></a>
-<div class="sp c3"></div>
+<div class="sp c2"></div>
 <nav aria-label="Main" style="display: contents">
 <a class="cell c1 m1" href="#work" style="font-family: 'Spline Sans Mono', monospace; font-size: 13px">work</a>
 <a class="cell c1 m1" href="#what-we-do" style="font-family: 'Spline Sans Mono', monospace; font-size: 13px">services</a>
+<div class="dd c1 m1">
+<button type="button" class="cell ddb" aria-expanded="false" aria-controls="products-menu" style="font-family: 'Spline Sans Mono', monospace; font-size: 13px">products<span class="car" aria-hidden="true"></span></button>
+<div id="products-menu" class="ddp" hidden>
+<a class="ddi" href="https://ledepost.com/" target="_blank" rel="noopener"><span>Ledepost_</span><span class="ddx" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+<span class="ddi soon" aria-disabled="true">More products soon</span>
+</div>
+</div>
 <a class="cell c1 m1" href="#mission" style="font-family: 'Spline Sans Mono', monospace; font-size: 13px">about</a>
 <a class="cell c1 m1" href="portfolio/" style="font-family: 'Spline Sans Mono', monospace; font-size: 13px">portfolio</a>
 </nav>
@@ -575,7 +610,7 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
 <a class="b c6 r2 join" href="mailto:hello@spoovio.com?subject=Joining%20the%20collective" style="display: flex; align-items: center; gap: 24px; text-decoration: none; color: #E8E8E8">
 <span aria-hidden="true" style="flex: 0 0 auto; width: 96px; height: 96px; border: 2px dashed #4BF58E; color: #4BF58E; display: flex; align-items: center; justify-content: center; font-family: 'Spline Sans Mono', monospace; font-weight: 700; font-size: 48px">?</span>
 <span style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
-<strong style="font-family: 'Spline Sans Mono', monospace; font-size: 19px; letter-spacing: -0.02em">Want to join us?</strong>
+<strong style="font-family: 'Spline Sans Mono', monospace; font-size: 19px; letter-spacing: -0.02em">This could be you</strong>
 <span style="font-size: 15px; line-height: 1.45; color: #A8A8A8">Designer, developer, producer or journalist who believes in independent media? Join the collective.</span>
 <span style="font-family: 'Spline Sans Mono', monospace; font-size: 13px; font-weight: 700; color: #4BF58E">Reach out → hello@spoovio.com</span>
 </span>
@@ -632,10 +667,12 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
 <nav class="mlist" aria-label="Menu">
 <a class="mi" href="#work"><span class="n">01</span>work</a>
 <a class="mi" href="#what-we-do"><span class="n">02</span>services</a>
-<a class="mi" href="#mission"><span class="n">03</span>about</a>
-<a class="mi" href="#team"><span class="n">04</span>team</a>
-<a class="mi" href="portfolio/"><span class="n">05</span>portfolio</a>
-<a class="mi" href="#contact"><span class="n">06</span>contact</a>
+<a class="mi" href="https://ledepost.com/" target="_blank" rel="noopener"><span class="n">03</span>Ledepost_<span class="mx" aria-hidden="true">↗</span><span class="sr">(product, opens in a new tab)</span></a>
+<span class="mi soon" aria-disabled="true"><span class="n">04</span>More products soon</span>
+<a class="mi" href="#mission"><span class="n">05</span>about</a>
+<a class="mi" href="#team"><span class="n">06</span>team</a>
+<a class="mi" href="portfolio/"><span class="n">07</span>portfolio</a>
+<a class="mi" href="#contact"><span class="n">08</span>contact</a>
 <a class="mi mcta" href="mailto:hello@spoovio.com"><span style="font-size: 14px; letter-spacing: 0">Start with a hello!</span><span style="word-break: break-all">hello@spoovio.com</span></a>
 </nav>
 </div>
