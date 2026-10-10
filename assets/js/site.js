@@ -135,8 +135,25 @@
     $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false, false); }); });
   }
 
+  /* ---------- "products" dropdown in the top bar ---------- */
+  var ddb = $('.ddb'), ddp = $('#products-menu');
+  function setDrop(open) {
+    if (!ddb) { return; }
+    ddb.setAttribute('aria-expanded', String(open));
+    ddp.hidden = !open;
+  }
+  if (ddb && ddp) {
+    ddb.addEventListener('click', function () { setDrop(ddb.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.dd')) { setDrop(false); } });
+    ddb.parentNode.addEventListener('focusout', function (e) {
+      if (!e.relatedTarget || !ddb.parentNode.contains(e.relatedTarget)) { setDrop(false); }
+    });
+    $$('a', ddp).forEach(function (a) { a.addEventListener('click', function () { setDrop(false); }); });
+  }
+
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') { return; }
+    if (ddp && !ddp.hidden) { setDrop(false); ddb.focus(); return; }
     if (menuOpen) { setMenu(false, true); }
     else if (fpanel && !fpanel.hidden) { closeDock(); fbtn.focus(); }
   });
