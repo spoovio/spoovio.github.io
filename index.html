@@ -189,12 +189,22 @@ a.ddi:focus-visible{outline-offset:-3px}
 .ddx{color:#8A8A8A}
 a.ddi:hover .ddx{color:#0B0B0B}
 .ddi.soon{color:#8A8A8A;cursor:default;user-select:none}
-.mx{margin-left:auto;font-size:24px;color:#8A8A8A}
-.mi:hover .mx{color:#0B0B0B}
-.mi.soon{color:#8A8A8A;font-weight:400;cursor:default}
-.mi.soon:hover{background:#101010;color:#8A8A8A}
-.mi.soon:hover .n{color:#8A8A8A}
-@media (prefers-reduced-motion:reduce){.ddp{animation:none}}
+.mdd{position:relative;display:flex;min-width:0}
+.mddb{flex:1;cursor:pointer;text-align:left;font-family:'Spline Sans Mono',monospace}
+.mddb .car{margin-left:auto;border-left-width:7px;border-right-width:7px;border-top-width:9px}
+.mddb[aria-expanded="true"]{background:#4BF58E;color:#0B0B0B}
+.mddb[aria-expanded="true"] .n{color:#0B0B0B}
+.mddb .car{transition:transform .15s}
+.mddb[aria-expanded="true"] .car{transform:rotate(180deg)}
+.mddp{position:absolute;top:100%;left:0;right:0;z-index:5;display:flex;flex-direction:column;background:#101010;border:1px solid #4BF58E;animation:drop .15s ease-out}
+.msub{display:flex;align-items:center;gap:16px;height:72px;padding:0 24px 0 66px;text-decoration:none;color:#E8E8E8;font-family:'Spline Sans Mono',monospace;font-size:24px;font-weight:700;letter-spacing:-0.03em}
+.msub+.msub{border-top:1px solid #262626}
+a.msub:hover,a.msub:focus-visible{background:#4BF58E;color:#0B0B0B}
+a.msub:focus-visible{outline-offset:-3px}
+.mx{margin-left:auto;font-size:20px;color:#8A8A8A}
+a.msub:hover .mx{color:#0B0B0B}
+.msub.soon{color:#8A8A8A;font-weight:400;cursor:default;user-select:none}
+@media (prefers-reduced-motion:reduce){.ddp,.mddp{animation:none}}
 @media (max-width:1199px){
 #site-header>nav{display:grid !important;grid-column:span 4;grid-template-columns:repeat(5,minmax(0,1fr))}
 #site-header>nav>*{grid-column:auto}
@@ -203,6 +213,11 @@ a.ddi:hover .ddx{color:#0B0B0B}
 .ddp{left:50%;transform:translateX(-50%);animation:none}
 }
 @media (max-width:599px){.ddb{flex-direction:column;gap:5px}}
+@media (max-width:1199px){
+.mdd{flex-direction:column}
+.mddp{position:static;animation:none;border:1px solid #262626;border-top:0;margin:0 -1px -1px 0}
+.msub{height:60px;padding-left:24px;font-size:20px}
+}
 </style>
 <!-- /build:css -->
 <script src="assets/js/site.js" defer></script>
@@ -667,12 +682,17 @@ a.ddi:hover .ddx{color:#0B0B0B}
 <nav class="mlist" aria-label="Menu">
 <a class="mi" href="#work"><span class="n">01</span>work</a>
 <a class="mi" href="#what-we-do"><span class="n">02</span>services</a>
-<a class="mi" href="https://ledepost.com/" target="_blank" rel="noopener"><span class="n">03</span>Ledepost_<span class="mx" aria-hidden="true">↗</span><span class="sr">(product, opens in a new tab)</span></a>
-<span class="mi soon" aria-disabled="true"><span class="n">04</span>More products soon</span>
-<a class="mi" href="#mission"><span class="n">05</span>about</a>
-<a class="mi" href="#team"><span class="n">06</span>team</a>
-<a class="mi" href="portfolio/"><span class="n">07</span>portfolio</a>
-<a class="mi" href="#contact"><span class="n">08</span>contact</a>
+<div class="mdd">
+<button type="button" class="mi mddb" aria-expanded="false" aria-controls="menu-products"><span class="n">03</span>products<span class="car" aria-hidden="true"></span></button>
+<div id="menu-products" class="mddp" hidden>
+<a class="msub" href="https://ledepost.com/" target="_blank" rel="noopener"><span>Ledepost_</span><span class="mx" aria-hidden="true">↗</span><span class="sr">(opens in a new tab)</span></a>
+<span class="msub soon" aria-disabled="true">More products soon</span>
+</div>
+</div>
+<a class="mi" href="#mission"><span class="n">04</span>about</a>
+<a class="mi" href="#team"><span class="n">05</span>team</a>
+<a class="mi" href="portfolio/"><span class="n">06</span>portfolio</a>
+<a class="mi" href="#contact"><span class="n">07</span>contact</a>
 <a class="mi mcta" href="mailto:hello@spoovio.com"><span style="font-size: 14px; letter-spacing: 0">Start with a hello!</span><span style="word-break: break-all">hello@spoovio.com</span></a>
 </nav>
 </div>
