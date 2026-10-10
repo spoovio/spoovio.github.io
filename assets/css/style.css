@@ -168,3 +168,33 @@ a.cell:hover .bar,a.cell:focus-visible .bar{background:#0B0B0B}
 .plogo{flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
 .plogo img{display:block;max-width:100%;max-height:54px;width:auto;height:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:.88;transition:opacity .2s}
 .plink:hover .plogo img,.plink:focus-visible .plogo img{filter:brightness(0);opacity:1}
+
+/* "products" dropdown in the top bar */
+.dd{position:relative;display:flex}
+.ddb{flex:1;width:100%;gap:6px;padding:0;cursor:pointer;font:inherit;border:0;border-left:1px solid #262626;border-top:1px solid #262626}
+.ddb:hover,.ddb[aria-expanded="true"]{background:#4BF58E;color:#0B0B0B}
+.car{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor;transition:transform .15s}
+.ddb[aria-expanded="true"] .car{transform:rotate(180deg)}
+.ddp{position:absolute;top:100%;left:0;z-index:45;width:240px;display:flex;flex-direction:column;background:#101010;border:1px solid #4BF58E;animation:drop .15s ease-out}
+.ddi{display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;padding:0 18px;text-decoration:none;color:#E8E8E8;font-family:'Spline Sans Mono',monospace;font-size:13px}
+.ddi+.ddi{border-top:1px solid #262626}
+a.ddi{font-weight:700}
+a.ddi:hover,a.ddi:focus-visible{background:#4BF58E;color:#0B0B0B}
+a.ddi:focus-visible{outline-offset:-3px}
+.ddx{color:#8A8A8A}
+a.ddi:hover .ddx{color:#0B0B0B}
+.ddi.soon{color:#8A8A8A;cursor:default;user-select:none}
+.mx{margin-left:auto;font-size:24px;color:#8A8A8A}
+.mi:hover .mx{color:#0B0B0B}
+.mi.soon{color:#8A8A8A;font-weight:400;cursor:default}
+.mi.soon:hover{background:#101010;color:#8A8A8A}
+.mi.soon:hover .n{color:#8A8A8A}
+@media (prefers-reduced-motion:reduce){.ddp{animation:none}}
+@media (max-width:1199px){
+  #site-header>nav{display:grid !important;grid-column:span 4;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #site-header>nav>*{grid-column:auto}
+  #site-header>nav .cell{font-size:clamp(11px,3.1vw,13px) !important}
+  .ddb{border:1px solid #262626;margin:0 -1px -1px 0}
+  .ddp{left:50%;transform:translateX(-50%);animation:none}
+}
+@media (max-width:599px){.ddb{flex-direction:column;gap:5px}}
