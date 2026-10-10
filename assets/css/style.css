@@ -185,7 +185,7 @@ a.ddi:focus-visible{outline-offset:-3px}
 a.ddi:hover .ddx{color:#0B0B0B}
 .ddi.soon{color:#8A8A8A;cursor:default;user-select:none}
 .mdd{position:relative;display:flex;min-width:0}
-.mddb{flex:1;cursor:pointer;text-align:left;font-family:'Spline Sans Mono',monospace}
+.mddb{flex:1;cursor:pointer;text-align:left;font-family:'Spline Sans Mono',monospace;border:0;border-left:1px solid #262626;border-top:1px solid #262626;border-radius:0}
 .mddb .car{margin-left:auto;border-left-width:7px;border-right-width:7px;border-top-width:9px}
 .mddb[aria-expanded="true"]{background:#4BF58E;color:#0B0B0B}
 .mddb[aria-expanded="true"] .n{color:#0B0B0B}
@@ -210,6 +210,7 @@ a.msub:hover .mx{color:#0B0B0B}
 @media (max-width:599px){.ddb{flex-direction:column;gap:5px}}
 @media (max-width:1199px){
   .mdd{flex-direction:column}
+  .mddb{border:1px solid #262626;margin:0 -1px -1px 0}
   .mddp{position:static;animation:none;border:1px solid #262626;border-top:0;margin:0 -1px -1px 0}
   .msub{height:60px;padding-left:24px;font-size:20px}
 }
