@@ -142,9 +142,13 @@ Projects are listed in `tools/projects.json`. Each one looks like this:
 
 ### Interactive projects
 
-Interactive projects have no thumbnail. They appear on the portfolio page as a table
-with four columns: Project, Media partner, Type and a link that opens in a new tab.
-They aren't shown on the homepage, so `featured` doesn't apply to them. An example entry:
+Interactive projects have no thumbnail. They appear as a table with four columns:
+Project, Media partner, Type and a link that opens in a new tab.
+
+- **Portfolio page:** the table is always shown, in its own section.
+- **Homepage:** the table appears in place of the thumbnails when someone picks the Interactive filter.
+
+`featured` doesn't apply to interactive projects. An example entry:
 
     {
       "kind": "interactive",
