@@ -201,7 +201,7 @@ a.msub:hover .mx{color:#0B0B0B}
 .msub.soon{color:#8A8A8A;font-weight:400;cursor:default;user-select:none}
 @media (prefers-reduced-motion:reduce){.ddp,.mddp{animation:none}}
 @media (max-width:1199px){
-  #site-header>nav{display:grid !important;grid-column:span 4;grid-template-columns:repeat(5,minmax(0,1fr))}
+  #site-header>nav{display:grid !important;grid-column:span 4;grid-template-columns:repeat(4,minmax(0,1fr))}
   #site-header>nav>*{grid-column:auto}
   #site-header>nav .cell{font-size:clamp(11px,3.1vw,13px) !important}
   .ddb{border:1px solid #262626;margin:0 -1px -1px 0}
