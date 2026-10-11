@@ -136,6 +136,32 @@
     $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false, false); }); });
   }
 
+  /* ---------- project tables: 10 rows per page ---------- */
+  $$('.ptbl[data-pages]').forEach(function (box) {
+    var pages = +box.getAttribute('data-pages'), per = +box.getAttribute('data-per'), total = +box.getAttribute('data-total');
+    if (pages < 2) { return; }
+    var cur = 1, info = $('.pgi', box);
+    function show(n, focusTable) {
+      cur = Math.max(1, Math.min(pages, n));
+      $$('tbody tr', box).forEach(function (tr) { tr.classList.toggle('off', +tr.getAttribute('data-pg') !== cur); });
+      $$('.pgn', box).forEach(function (b) {
+        if (+b.getAttribute('data-go') === cur) { b.setAttribute('aria-current', 'page'); } else { b.removeAttribute('aria-current'); }
+      });
+      $('[data-go="prev"]', box).disabled = cur === 1;
+      $('[data-go="next"]', box).disabled = cur === pages;
+      info.textContent = ((cur - 1) * per + 1) + '–' + Math.min(cur * per, total) + ' of ' + total;
+      if (focusTable && box.getBoundingClientRect().top < 0) {
+        box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
+    $$('.pgb', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var go = b.getAttribute('data-go');
+        show(go === 'prev' ? cur - 1 : go === 'next' ? cur + 1 : +go, true);
+      });
+    });
+  });
+
   /* ---------- "products" dropdowns (top bar and full-screen menu) ---------- */
   var drops = $$('.dd, .mdd').map(function (w) {
     var btn = $('button[aria-controls]', w), panel = $('#' + btn.getAttribute('aria-controls'));
