@@ -121,7 +121,7 @@ def portfolio_groups(projects):
                    f'<h2 class="b gs r1 gh"><span class="sq" aria-hidden="true"></span><span>{e(title)}</span>'
                    f'<span class="gc">{len(items)}</span></h2>\n<p class="b c9 r1 gd">{e(desc)}</p>')
         if k in TABLE_KINDS:
-            out.append(project_table(items, title))
+            out.append(project_table(items, title, k))
         else:
             out.extend(tile(p, 'tile c3 r3', '../', False) for p in items)
         out.append('</div>')
@@ -132,7 +132,7 @@ PER_PAGE = 10  # rows per page in project tables
 CURRENT = ' aria-current="page"'
 
 
-def project_table(items, title):
+def project_table(items, title, kind, hidden=False):
     # rows are 48px (half a grid square), so the table always ends on a grid line
     pages = -(-len(items) // PER_PAGE)
     span_all = -(-(len(items) + 1) // 2)                      # every row visible (no JavaScript)
@@ -154,13 +154,24 @@ def project_table(items, title):
                  f'<span class="pgi" aria-live="polite">1–{min(len(items), PER_PAGE)} of {len(items)}</span>'
                  f'<button type="button" class="pgb" data-go="prev" aria-label="Previous page" disabled>←</button>{nums}'
                  f'<button type="button" class="pgb" data-go="next" aria-label="Next page">→</button></nav>\n')
-    return (f'<div class="ptbl full" data-pages="{pages}" data-per="{PER_PAGE}" data-total="{len(items)}" '
+    hide = ' hidden' if hidden else ''
+    return (f'<div class="ptbl full" data-kind="{kind}"{hide} data-pages="{pages}" data-per="{PER_PAGE}" data-total="{len(items)}" '
             f'style="--span: {span}; --span-all: {span_all}">\n<table>\n'
             f'<caption class="sr">{e(title)} projects</caption>\n'
             '<colgroup><col class="w8"><col class="w2"><col class="w1"><col class="w1"></colgroup>\n'
             '<thead><tr><th scope="col">Project</th><th scope="col">Media partner</th>'
             '<th scope="col">Type</th><th scope="col"><span class="sr">Link</span></th></tr></thead>\n'
             '<tbody>\n' + '\n'.join(rows) + '\n</tbody>\n</table>\n' + pager + '</div>')
+
+
+def home_tables(projects):
+    # on the homepage a table only appears when its filter is chosen
+    out = []
+    for k, _label, title, _desc in KINDS:
+        items = [p for p in projects if p['kind'] == k]
+        if k in TABLE_KINDS and items:
+            out.append(project_table(items, title, k, hidden=True))
+    return '\n'.join(out)
 
 
 SITE = 'https://spoovio.com/'
@@ -305,9 +316,10 @@ def main():
 
     home = ROOT / 'index.html'
     t = home.read_text(encoding='utf-8')
-    t = fill(t, 'filters', filter_buttons(c, skip=TABLE_KINDS))
+    t = fill(t, 'filters', filter_buttons(c))
     t = fill(t, 'projects', home_tiles(projects))
-    t = fill(t, 'dock', dock_options(c, skip=TABLE_KINDS))
+    t = fill(t, 'table', home_tables(projects))
+    t = fill(t, 'dock', dock_options(c))
     t = re.sub(r'(data-total>)\d+(<)', rf'\g<1>{c["all"]}\2', t)
     t = fill(t, 'css', inline_css())
     t = fill(t, 'schema', home_schema(t))
