@@ -132,12 +132,32 @@ Projects are listed in `tools/projects.json`. Each one looks like this:
 
 | Field | What it does |
 |---|---|
-| `kind` | One of `design`, `web`, `video`, `podcast`. Filters only appear for kinds that have visible projects. |
+| `kind` | One of `design`, `web`, `video`, `podcast`, `interactive`. Filters only appear for kinds that have visible projects. |
 | `title`, `client` | The text shown under the image. |
 | `url` | Where the tile links to (opens in a new tab). |
 | `cover` | The image file name in `assets/covers/`. Use a landscape image about 1200 px wide, JPG or WebP, under 300 KB. |
+| `subcategory` | Only for `interactive` projects: shown in the Type column, e.g. `web app` or `chart`. |
 | `featured` | Optional, `1` to `6`. Sets the six projects on the homepage and their order. Only one project per number. |
 | `hidden` | Optional, `true`. Keeps a project in the list but off the site. The video projects are hidden this way for now. |
+
+### Interactive projects
+
+Interactive projects have no thumbnail. They appear on the portfolio page as a table
+with four columns: Project, Media partner, Type and a link that opens in a new tab.
+They aren't shown on the homepage, so `featured` doesn't apply to them. An example entry:
+
+    {
+      "kind": "interactive",
+      "title": "Greek parliament voting tracker",
+      "client": "Vouliwatch",
+      "subcategory": "web app",
+      "url": "https://example.com/"
+    }
+
+`client` fills the Media partner column. If it's empty, the website's address is shown instead.
+
+The table shows 10 projects per page, with page buttons underneath. To change the number,
+edit `PER_PAGE = 10` near the top of `tools/build.py` and rebuild.
 
 Projects appear in the order they're listed, so put new ones at the top.
 Then:
