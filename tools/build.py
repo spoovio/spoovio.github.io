@@ -34,7 +34,10 @@ KINDS = [  # id, filter label, group title, group description, lowercase tag
      'Podcast and video production that brings journalism to life across screens and sound.'),
     ('podcast', 'Podcast', 'Podcast Production',
      'Podcast and video production that brings journalism to life across screens and sound.'),
+    ('interactive', 'Interactive', 'Interactive',
+     'Web apps, charts and maps that let readers explore the data behind the story.'),
 ]
+TABLE_KINDS = {'interactive'}  # shown as a table on the portfolio page, never as tiles
 HOME_SLOTS = ['c6 r4', 'c3 r4', 'c3 r4', 'c4 r3', 'c4 r3', 'c4 r3']
 ICON = ('<svg class="ph" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"></rect>'
@@ -74,9 +77,9 @@ def active_kinds(c):
     return [(k, l) for k, l, *_ in KINDS if c.get(k)]
 
 
-def filter_buttons(c):
+def filter_buttons(c, skip=()):
     out = []
-    kinds = active_kinds(c)
+    kinds = [k for k in active_kinds(c) if k[0] not in skip]
     for fid, label in [('all', 'All')] + kinds:
         on = 'true' if fid == 'all' else 'false'
         out.append(f'<button type="button" class="fb c2 r1 m2" data-filter="{fid}" data-label="{label}" '
@@ -85,9 +88,9 @@ def filter_buttons(c):
     return '\n'.join(out)
 
 
-def dock_options(c):
+def dock_options(c, skip=()):
     out = []
-    for fid, label in [('all', 'All')] + active_kinds(c):
+    for fid, label in [('all', 'All')] + [k for k in active_kinds(c) if k[0] not in skip]:
         on = 'true' if fid == 'all' else 'false'
         out.append(f'<button type="button" class="fopt" data-filter="{fid}" aria-pressed="{on}">'
                    f'<span>{label}</span><span class="cnt">{c[fid]}</span></button>')
@@ -95,6 +98,7 @@ def dock_options(c):
 
 
 def home_tiles(projects):
+    projects = [p for p in projects if p['kind'] not in TABLE_KINDS]  # no thumbnails, so not on the homepage
     featured = sorted([p for p in projects if p.get('featured')], key=lambda p: p['featured'])[:6]
     out = []
     for i, p in enumerate(featured):
@@ -116,11 +120,48 @@ def portfolio_groups(projects):
         out.append(f'<div class="grp" data-kind="{k}">\n<div class="sp full r1"></div>\n'
                    f'<h2 class="b gs r1 gh"><span class="sq" aria-hidden="true"></span><span>{e(title)}</span>'
                    f'<span class="gc">{len(items)}</span></h2>\n<p class="b c9 r1 gd">{e(desc)}</p>')
-        # the first row of covers is on screen straight away, so load it immediately
-        out.extend(tile(p, 'tile c3 r3', '../', False) for p in items)
+        if k in TABLE_KINDS:
+            out.append(project_table(items, title))
+        else:
+            out.extend(tile(p, 'tile c3 r3', '../', False) for p in items)
         out.append('</div>')
         first_group = False
     return '\n'.join(out)
+
+PER_PAGE = 10  # rows per page in project tables
+CURRENT = ' aria-current="page"'
+
+
+def project_table(items, title):
+    # rows are 48px (half a grid square), so the table always ends on a grid line
+    pages = -(-len(items) // PER_PAGE)
+    span_all = -(-(len(items) + 1) // 2)                      # every row visible (no JavaScript)
+    span = -(-(min(len(items), PER_PAGE) + 2) // 2) if pages > 1 else span_all  # header + 10 rows + page buttons
+    rows = []
+    for i, p in enumerate(items):
+        pg = i // PER_PAGE + 1
+        partner = p.get('client') or domain(p['url'])
+        cls = ' class="off"' if pg > 1 else ''
+        rows.append(f'<tr data-pg="{pg}"{cls}><th scope="row"><span class="cl2">{e(p["title"])}</span></th><td><span class="cl2">{e(partner)}</span></td>'
+                    f'<td><span class="kind">{e(p.get("subcategory", ""))}</span></td>'
+                    f'<td class="tlink"><a href="{e(p["url"])}" target="_blank" rel="noopener">open<span aria-hidden="true"> ↗</span>'
+                    f'<span class="sr"> {e(p["title"])} (opens {e(domain(p["url"]))} in a new tab)</span></a></td></tr>')
+    pager = ''
+    if pages > 1:
+        nums = ''.join(f'<button type="button" class="pgb pgn" data-go="{n}" aria-label="Page {n}"'
+                       f'{CURRENT if n == 1 else ""}>{n}</button>' for n in range(1, pages + 1))
+        pager = (f'<nav class="pager" aria-label="{e(title)} pages">'
+                 f'<span class="pgi" aria-live="polite">1–{min(len(items), PER_PAGE)} of {len(items)}</span>'
+                 f'<button type="button" class="pgb" data-go="prev" aria-label="Previous page" disabled>←</button>{nums}'
+                 f'<button type="button" class="pgb" data-go="next" aria-label="Next page">→</button></nav>\n')
+    return (f'<div class="ptbl full" data-pages="{pages}" data-per="{PER_PAGE}" data-total="{len(items)}" '
+            f'style="--span: {span}; --span-all: {span_all}">\n<table>\n'
+            f'<caption class="sr">{e(title)} projects</caption>\n'
+            '<colgroup><col class="w8"><col class="w2"><col class="w1"><col class="w1"></colgroup>\n'
+            '<thead><tr><th scope="col">Project</th><th scope="col">Media partner</th>'
+            '<th scope="col">Type</th><th scope="col"><span class="sr">Link</span></th></tr></thead>\n'
+            '<tbody>\n' + '\n'.join(rows) + '\n</tbody>\n</table>\n' + pager + '</div>')
+
 
 SITE = 'https://spoovio.com/'
 ORG_ID = SITE + '#organization'
@@ -136,7 +177,8 @@ SERVICES = [
 TEAM = [('Christos Tsamardas', 'Web Developer'), ('Elli Xypolitaki', 'Podcast Producer'),
         ('Fanis Kollias', 'Founder & Creative Producer'), ('Joanna Poupaki', 'Multimedia Designer')]
 SAME_AS = ['https://www.instagram.com/spoovioproductions/', 'https://www.linkedin.com/company/spoovio', 'https://twitter.com/spoovio']
-GENRE = {'design': 'Graphic design', 'web': 'Web design and development', 'video': 'Video production', 'podcast': 'Podcast production'}
+GENRE = {'design': 'Graphic design', 'web': 'Web design and development', 'video': 'Video production',
+         'podcast': 'Podcast production', 'interactive': 'Interactive journalism'}
 
 
 def organization(full=True):
@@ -263,9 +305,9 @@ def main():
 
     home = ROOT / 'index.html'
     t = home.read_text(encoding='utf-8')
-    t = fill(t, 'filters', filter_buttons(c))
+    t = fill(t, 'filters', filter_buttons(c, skip=TABLE_KINDS))
     t = fill(t, 'projects', home_tiles(projects))
-    t = fill(t, 'dock', dock_options(c))
+    t = fill(t, 'dock', dock_options(c, skip=TABLE_KINDS))
     t = re.sub(r'(data-total>)\d+(<)', rf'\g<1>{c["all"]}\2', t)
     t = fill(t, 'css', inline_css())
     t = fill(t, 'schema', home_schema(t))
