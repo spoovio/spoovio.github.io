@@ -36,6 +36,11 @@
     var src = $('.fb[data-filter="' + f + '"]'), cur = $('.fcur');
     if (src && cur) { cur.textContent = src.getAttribute('data-label') + ' · ' + src.getAttribute('data-count'); }
     if (mode === 'home') {
+      var tbl = $('.ptbl[data-kind="' + f + '"]'), mo = $('#work .mo');
+      $$('#work .ptbl').forEach(function (t) { t.hidden = t !== tbl; });
+      grid.hidden = !!tbl;
+      if (mo) { mo.hidden = !!tbl; }
+      if (tbl) { return; } // this kind is shown as a table, not as tiles
       var tiles = $$('.tile', grid);
       var list = f === 'all'
         ? tiles.filter(function (t) { return t.hasAttribute('data-featured'); })
