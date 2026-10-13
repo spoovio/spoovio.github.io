@@ -16,9 +16,10 @@ Anything saved to the `pages` branch goes live within a minute or two.
     portfolio/index.html    portfolio page
     404.html                "page not found"
     assets/css/style.css    all styles (colours and fonts are listed at the top)
-    assets/js/site.js       filters, sticky Filters button, floating menu, products dropdown
+    assets/js/site.js       filters, sticky Filters button, floating menu, dropdowns, table pages
+    assets/js/site.min.js   the smaller copy the pages actually load (made by the build tool)
     assets/fonts/           self-hosted fonts (SIL Open Font License)
-    assets/covers/          project cover images
+    assets/covers/          project cover images, plus small, medium and large WebP copies of each
     assets/partners/        partner logos for "Our partners"
     tools/projects.json     the list of projects (both pages are built from it)
     tools/build.py          rebuilds the project lists, styles, structured data and sitemap
@@ -110,6 +111,11 @@ This means `assets/css/style.css` is only the master copy: editing it on its own
 - **With the build tool:** edit `style.css`, run `python3 tools/build.py`, and upload both
   `index.html` files.
 
+### JavaScript
+
+The pages load `assets/js/site.min.js`, a smaller copy of `assets/js/site.js` made by the build tool.
+If you edit `site.js`, run the build (or ask Claude) so `site.min.js` is updated too.
+
 ### External links
 
 All links to other websites open in a new tab.
@@ -172,6 +178,24 @@ Then:
      `python3 tools/build.py` (on Windows: `py tools\build.py`). Then upload the new `index.html`,
      `portfolio/index.html` and `sitemap.xml`.
    - **With Claude:** share the updated `projects.json` and ask for the rebuilt files.
+
+### Cover images
+
+To keep the site fast, every cover has three optimised WebP copies next to the original:
+
+    Rearm-cover.jpg          the original (used only as a fallback)
+    Rearm-cover-400.webp     400 px wide
+    Rearm-cover-640.webp     640 px wide
+    Rearm-cover-1280.webp    1280 px wide
+
+Visitors' browsers pick the smallest copy that looks sharp on their screen.
+If the three copies of a cover are missing, the site uses the original instead. It still works, just more slowly.
+
+To make the copies for a new cover, you can:
+
+- **Ask Claude:** send the image and ask for the three WebP copies.
+- **Make them yourself:** use [squoosh.app](https://squoosh.app) in your browser. Export the image three times
+  as WebP (quality about 75), resized to 400, 640 and 1280 px wide, named as above.
 
 Until you rebuild, the new project won't show on the site.
 The build updates the tiles, filter counts, Filters button, the "View all … projects" number,
