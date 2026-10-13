@@ -51,13 +51,39 @@ def domain(url):
     return host[4:] if host.startswith('www.') else host
 
 
-def tile(p, cls, prefix, show_kind, attrs='', eager=False, priority=False):
+SIZES_TILE = '(max-width: 599px) 82vw, (max-width: 1199px) 46vw, 384px'
+SIZES_BIG = '(max-width: 599px) 82vw, (max-width: 1199px) 46vw, 576px'
+SIZES_PORTFOLIO = '(max-width: 1199px) calc(100vw - 32px), 288px'
+
+
+COVER_WIDTHS = (400, 640, 1280)
+
+
+def variants(cover):
+    """Optimised copies next to the original: name-400.webp, name-640.webp and name-1280.webp."""
+    stem = cover.rsplit('.', 1)[0]
+    files = [f'{stem}-{w}.webp' for w in COVER_WIDTHS]
+    return files if all((COVERS / f).exists() for f in files) else None
+
+
+def cover_img(p, prefix, load, prio, sizes):
+    if not p.get('cover'):
+        return ''
+    base = f'{prefix}assets/covers/'
+    v = variants(p['cover'])
+    if not v:  # no optimised copies yet: use the original file
+        return f'<img src="{base}{e(p["cover"])}" alt="" loading="{load}" decoding="async"{prio}>'
+    srcset = ', '.join(f'{base}{e(f)} {w}w' for f, w in zip(v, COVER_WIDTHS))
+    return (f'<img src="{base}{e(v[1])}" srcset="{srcset}" '
+            f'sizes="{sizes}" width="1280" height="720" alt="" loading="{load}" decoding="async"{prio}>')
+
+
+def tile(p, cls, prefix, show_kind, attrs='', eager=False, priority=False, sizes=SIZES_TILE):
     client = p.get('client') or domain(p['url'])
     kind = f'<span class="kind">{p["kind"]}</span> · ' if show_kind else ''
     load = 'eager' if eager else 'lazy'
     prio = ' fetchpriority="high"' if priority else ''
-    img = (f'<img src="{prefix}assets/covers/{e(p["cover"])}" alt="" loading="{load}" decoding="async"{prio}>'
-           if p.get('cover') else '')
+    img = cover_img(p, prefix, load, prio, sizes)
     return (f'<a class="{cls}" href="{e(p["url"])}" target="_blank" rel="noopener"{attrs}>\n'
             f'<div class="cover">{ICON}{img}</div>\n'
             f'<div class="cap"><span class="ext" aria-hidden="true">↗</span>'
@@ -103,7 +129,8 @@ def home_tiles(projects):
     out = []
     for i, p in enumerate(featured):
         cls = 'tile ' + HOME_SLOTS[i] + (' big' if i == 0 else '')
-        out.append(tile(p, cls, '', True, f' data-kind="{p["kind"]}" data-featured="{i + 1}"'))
+        out.append(tile(p, cls, '', True, f' data-kind="{p["kind"]}" data-featured="{i + 1}"',
+                        sizes=SIZES_BIG if i == 0 else SIZES_TILE))
     for p in projects:  # the rest stay hidden until a filter asks for them
         if p in featured:
             continue
@@ -123,7 +150,7 @@ def portfolio_groups(projects):
         if k in TABLE_KINDS:
             out.append(project_table(items, title, k))
         else:
-            out.extend(tile(p, 'tile c3 r3', '../', False) for p in items)
+            out.extend(tile(p, 'tile c3 r3', '../', False, sizes=SIZES_PORTFOLIO) for p in items)
         out.append('</div>')
         first_group = False
     return '\n'.join(out)
@@ -250,7 +277,8 @@ def portfolio_schema(page_text, projects):
         if p.get('client'):
             work['publisher'] = {'@type': 'Organization', 'name': p['client']}
         if p.get('cover') and (COVERS / p['cover']).exists():
-            work['image'] = SITE + 'assets/covers/' + p['cover']
+            v = variants(p['cover'])
+            work['image'] = SITE + 'assets/covers/' + (v[-1] if v else p['cover'])
         items.append({'@type': 'ListItem', 'position': i, 'item': work})
     return ld([organization(full=False), website(),
                {'@type': 'CollectionPage', '@id': url + '#webpage', 'url': url, 'name': html.unescape(title),
@@ -281,6 +309,15 @@ def inline_css():
     css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)          # drop comments
     css = re.sub(r'\s*\n\s*', '\n', css).strip()
     return '<style>\n' + css + '\n</style>'
+
+
+def minify_js():
+    """assets/js/site.js is the source; pages load the smaller assets/js/site.min.js."""
+    src = (ROOT / 'assets' / 'js' / 'site.js').read_text(encoding='utf-8')
+    src = re.sub(r'/\*.*?\*/', '', src, flags=re.S)                 # block comments
+    lines = [ln.strip() for ln in src.splitlines()]
+    lines = [ln for ln in lines if ln and not ln.startswith('//')]    # blank lines, line comments
+    (ROOT / 'assets' / 'js' / 'site.min.js').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
 def fill(text, name, body):
@@ -334,6 +371,7 @@ def main():
     t = fill(t, 'schema', portfolio_schema(t, projects))
     port.write_text(t, encoding='utf-8')
     write_sitemap()
+    minify_js()
     print(f'Built {c["all"]} projects:', ', '.join(f'{k} {c[k]}' for k, *_ in KINDS if c[k]))
 
 
