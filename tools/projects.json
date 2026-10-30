@@ -25,7 +25,7 @@
       "url": "https://www.investigate-europe.eu/posts/revealed-european-universities-struggle-to-cut-out-israeli-research-partners",
       "cover": "IE-Universities-Israel-1-1.webp",
       "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-Universities-Israel-1-1.webp",
-      "featured": 3
+      "featured": 4
     },
     {
       "kind": "design",
@@ -41,8 +41,7 @@
       "client": "Investigate Europe",
       "url": "https://www.investigate-europe.eu/posts/made-in-spain-surveillance-tech-banned-in-eu-booms-in-india",
       "cover": "IE-SURVEILLANCE-HERTA.webp",
-      "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-SURVEILLANCE-HERTA.webp",
-      "featured": 5
+      "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-SURVEILLANCE-HERTA.webp"
     },
     {
       "kind": "design",
@@ -187,7 +186,7 @@
       "url": "https://www.climatechangenews.com",
       "cover": "CHN.png",
       "cover_source": "https://spoovio.com/wp-content/uploads/2025/12/CHN.png",
-      "featured": 2
+      "featured": 3
     },
     {
       "kind": "web",
@@ -220,7 +219,8 @@
       "client": "We Need Books",
       "url": "https://weneedbooks.org",
       "cover": "We-need-books.png",
-      "cover_source": "https://spoovio.com/wp-content/uploads/2023/06/We-need-books.png"
+      "cover_source": "https://spoovio.com/wp-content/uploads/2023/06/We-need-books.png",
+      "hidden": true
     },
     {
       "kind": "video",
@@ -283,7 +283,7 @@
       "url": "https://www.lighthousereports.com/backlight/",
       "cover": "Backlight-1.jpg",
       "cover_source": "https://spoovio.com/wp-content/uploads/2024/02/Backlight-1.jpg",
-      "featured": 4
+      "featured": 5
     },
     {
       "kind": "podcast",
@@ -300,6 +300,125 @@
       "url": "https://www.k-scope.com/thegoodthief",
       "cover": "TheGoodThiefPaleokostas.jpg",
       "cover_source": "https://spoovio.com/wp-content/uploads/2026/01/TheGoodThiefPaleokostas.jpg"
+    },
+    {
+      "kind": "interactive",
+      "title": "Ecocide - How does hydrocarbon extraction affect Greece's natural environment?",
+      "client": "Reporters United",
+      "subcategory": "web app",
+      "url": "https://ecocide.gr/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Motor Oil as a fuel supplier to the U.S. Army",
+      "client": "Reporters United",
+      "subcategory": "web app",
+      "url": "https://data-usagov-motoroil.reportersunited.gr/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Climate and environment slip down risk perception ranking in G7 countries",
+      "client": "Climate Home News",
+      "subcategory": "chart",
+      "url": "https://slip-down-risk.lovable.app/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Flaring in Niger Delta's oil fields soared after Shell's exit",
+      "client": "Climate Home News",
+      "subcategory": "chart",
+      "url": "https://flaring-oil-fields.lovable.app"
+    },
+    {
+      "kind": "interactive",
+      "title": "259 permits for the exploration or extraction of critical minerals partially overlap with Natura 2000 sites in Spain, Italy and Germany",
+      "client": "Climate Home News",
+      "subcategory": "chart",
+      "url": "https://natua2000-minerals-overlap.lovable.app/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Major AI models push unlicensed gambling content on chatbot platforms",
+      "client": "Investigate Europe",
+      "subcategory": "chart",
+      "url": "https://ai-models-unlicensed-gambling.lovable.app/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Unlicensed gambling brands linked to Upgaming active in the UK",
+      "client": "Investigate Europe",
+      "subcategory": "chart",
+      "url": "https://unique-users-uk-unlicenced-gambling.lovable.app/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Keytruda has generated nearly 163 billion dollars in revenue for MSD since 2014",
+      "client": "Reporters United",
+      "subcategory": "chart",
+      "url": "https://keytruda-sales.lovable.app/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Aegean Airlines - Shipments of Greek cargo to the Israeli defense contractor Elbit Systems",
+      "client": "Reporters United",
+      "subcategory": "chart",
+      "url": "https://aegean-israel.reportersunited.gr/"
+    },
+    {
+      "kind": "interactive",
+      "title": "China dominates the rare earths supply chain",
+      "client": "Climate Home News",
+      "subcategory": "chart",
+      "url": "https://rare-earth-chn-charts.lovable.app/"
+    },
+    {
+      "kind": "interactive",
+      "title": "A map of organisations and initiatives supporting at-risk and displaced artists and cultural workers in Eastern Europe",
+      "client": "Goethe-Institut Athen",
+      "subcategory": "web app",
+      "url": "https://goethe-institut-map.arteria.gr/"
+    },
+    {
+      "kind": "interactive",
+      "title": "Europe’s rearmament spending spree",
+      "client": "Investigate Europe",
+      "subcategory": "chart",
+      "url": "https://europe-rearm-chart.lovable.app/"
+    },
+    {
+      "kind": "interactive",
+      "title": "American-made: $131bn of European NATO military contracts tied to the US",
+      "client": "Investigate Europe",
+      "subcategory": "chart",
+      "url": "https://europe-rearm-chart.lovable.app/american-made"
+    },
+    {
+      "kind": "interactive",
+      "title": "Israeli reliance: European defence deals with Israel are on the up",
+      "client": "Investigate Europe",
+      "subcategory": "chart",
+      "url": "https://europe-rearm-chart.lovable.app/israel-reliance"
+    },
+    {
+      "kind": "interactive",
+      "title": "The ten largest air defense system contracts in Europe (2022–2026)",
+      "client": "Reporters United",
+      "subcategory": "chart",
+      "url": "https://europe-rearm-chart.lovable.app/e/missile-deals"
+    },
+    {
+      "kind": "interactive",
+      "title": "European nations strike weapons contracts with US-affiliated companies",
+      "client": "Investigate Europe",
+      "subcategory": "chart",
+      "url": "https://europe-rearm-chart.lovable.app/us-contracts"
+    },
+    {
+      "kind": "interactive",
+      "title": "Green Papers: How the Athens Stock Exchange’s ESG index is being used as a greenwashing tool",
+      "client": "Reporters United",
+      "subcategory": "chart",
+      "url": "https://prasina-xartia.lovable.app/"
     }
   ]
 }
