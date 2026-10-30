@@ -3,12 +3,20 @@
   "projects": [
     {
       "kind": "design",
+      "title": "Electrocutions, ‘mental terror’ and withheld wages: The exploited workers building Europe’s data centres",
+      "client": "Investigate Europe",
+      "url": "https://www.investigate-europe.eu/posts/electrocutions-mental-terror-and-withheld-wages-the-exploited-workers-building-europes-data-centres",
+      "cover": "Data-centres-workers.jpg",
+      "featured": 1
+    },
+    {
+      "kind": "design",
       "title": "Rearming Europe",
       "client": "Investigate Europe and Reporters United",
       "url": "https://www.investigate-europe.eu/themes/investigations/rearming-europe",
       "cover": "Rearm-cover.jpg",
       "cover_source": "https://spoovio.com/wp-content/uploads/2026/10/Rearm-cover.jpg",
-      "featured": 1
+      "featured": 2
     },
     {
       "kind": "design",
