@@ -2,6 +2,13 @@
   "_help": "Edit this list, then run: python3 tools/build.py   (kinds: design, web, video, podcast; featured 1-6 = homepage order; \"hidden\": true keeps a project out of the site)",
   "projects": [
     {
+      "kind": "interactive",
+      "title": "Which European universities are partnering with Israeli defence-linked entities?",
+      "client": "Reporters United & Investigate Europe",
+      "subcategory": "web app",
+      "url": "https://data.reportersunited.gr/horizon-universities-israel/"
+    },
+    {
       "kind": "design",
       "title": "Electrocutions, ‘mental terror’ and withheld wages: The exploited workers building Europe’s data centres",
       "client": "Investigate Europe",
