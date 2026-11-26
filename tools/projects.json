@@ -3,6 +3,13 @@
   "projects": [
     {
       "kind": "interactive",
+      "title": "PFAS in the groundwater around Elliniko",
+      "client": "Reporters United",
+      "subcategory": "chart",
+      "url": "https://viz.spoovio.com/ru-pfas-elliniko/"
+    },
+    {
+      "kind": "interactive",
       "title": "Which European universities are partnering with Israeli defence-linked entities?",
       "client": "Reporters United & Investigate Europe",
       "subcategory": "web app",
