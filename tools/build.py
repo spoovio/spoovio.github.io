@@ -235,8 +235,6 @@ def organization(full=True):
                        'Web development', 'Podcast production', 'Video production', 'Audience engagement',
                        'Membership models', 'Newsroom tools'],
         'founder': {'@type': 'Person', 'name': 'Fanis Kollias', 'jobTitle': 'Founder & Creative Producer'},
-        'member': [{'@type': 'OrganizationRole', 'roleName': role,
-                    'member': {'@type': 'Person', 'name': name, 'jobTitle': role}} for name, role in TEAM],
         'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': n, 'description': d,
                                                           'provider': {'@id': ORG_ID}}} for n, d in SERVICES],
     })
