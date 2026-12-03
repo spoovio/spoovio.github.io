@@ -1,10 +1,10 @@
 # spoovio.com
 
 The Spoovio website, built with plain HTML, CSS and a little JavaScript.
-There's no WordPress and no database. It is hosted for free on Codeberg Pages.
+There's no WordPress and no database. It is hosted for free on GitHub Pages.
 
 - Live site: https://spoovio.com
-- Repository: https://codeberg.org/spoovio/pages (branch `pages`)
+- Repository: https://github.com/spoovio/spoovio.github.io (branch `pages`)
 
 Anything saved to the `pages` branch goes live within a minute or two.
 
@@ -23,7 +23,10 @@ Anything saved to the `pages` branch goes live within a minute or two.
     assets/partners/        partner logos for "Our partners"
     tools/projects.json     the list of projects (both pages are built from it)
     tools/build.py          rebuilds the project lists, styles, structured data and sitemap
-    _redirects              www → spoovio.com, plus old WordPress addresses → new pages
+    originals/, coming-soon/, contact/, feed/   small pages that send old WordPress addresses to the new ones
+    wp-sitemap.xml, page-sitemap.xml, sitemap_index.xml   old WordPress sitemap addresses, pointing to sitemap.xml
+    CNAME                   tells GitHub Pages the site's domain (spoovio.com)
+    .nojekyll               tells GitHub Pages to publish the files exactly as they are
     favicon.ico, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png   icons
     site.webmanifest        app/icon details for phones
     og-image.png            preview image shown when the site is shared on social media
@@ -47,12 +50,12 @@ Below 1200 px wide it switches to 4 columns, and the homepage projects become a 
 
 ---
 
-## Editing on Codeberg (no software needed)
+## Editing on GitHub (no software needed)
 
-1. Open the file on codeberg.org and click the pencil icon (**Edit**).
+1. Open the file on github.com and click the pencil icon (**Edit**).
 2. Make the change and click **Commit changes** at the bottom. The site updates in a minute or two.
 3. To replace a file, open its folder, click **Add file → Upload file** and drop a file with the same name.
-   Upload no more than 3–5 files at a time, because big batches can show a JavaScript error.
+   Make sure the branch picker shows `pages` first.
 
 ### Text (copy)
 
@@ -172,7 +175,7 @@ edit `PER_PAGE = 10` near the top of `tools/build.py` and rebuild.
 Projects appear in the order they're listed, so put new ones at the top.
 Then:
 
-1. Edit `tools/projects.json` on Codeberg and upload the cover image to `assets/covers/`.
+1. Edit `tools/projects.json` on GitHub and upload the cover image to `assets/covers/`.
 2. Rebuild the pages. You can do this in either of two ways:
    - **On your computer:** install Python from python.org once, download the repository, and run
      `python3 tools/build.py` (on Windows: `py tools\build.py`). Then upload the new `index.html`,
@@ -211,7 +214,8 @@ Each page has:
 - social-sharing tags (Open Graph and Twitter), using `og-image.png`
 - schema.org structured data: Organization, WebSite and WebPage. The portfolio page adds CollectionPage, BreadcrumbList and the full project list.
 
-Old WordPress addresses redirect to the new pages through `_redirects`.
+Old WordPress addresses redirect to the new pages through the small redirect pages listed above.
+`www.spoovio.com` redirects to `spoovio.com` automatically (GitHub Pages does this).
 `sitemap.xml` is submitted in Google Search Console.
 After big changes, use **URL inspection → Request indexing** there.
 
@@ -219,24 +223,25 @@ After big changes, use **URL inspection → Request indexing** there.
 
 ## Hosting and domain
 
-### Codeberg Pages
+### GitHub Pages
 
-- The repository must stay **public**, because Codeberg Pages only serves public repositories.
-- The site is served from the `pages` branch.
-- Three webhooks (Settings → Webhooks) tell Codeberg to republish after every change, one each for
-  `https://spoovio.codeberg.page/`, `https://spoovio.com/` and `https://www.spoovio.com/`, all filtered to the `pages` branch.
-- The HTTPS certificate (Let's Encrypt) is created and renewed by Codeberg automatically.
+- The repository must stay **public** (free GitHub accounts only publish public repositories).
+- The site is served from the `pages` branch (Settings → Pages → Deploy from a branch → `pages`, `/ (root)`).
+- The custom domain is set in Settings → Pages and stored in the `CNAME` file. Don't delete that file.
+- The HTTPS certificate is created and renewed by GitHub automatically (Settings → Pages → Enforce HTTPS).
+- `spoovio.com` is verified in the account's Settings → Pages, which stops anyone else claiming the domain on GitHub.
 
 ### DNS
 
-DNS is managed at **Papaki**, in the hosting plan's DNS zone editor. The website records are:
+DNS is managed at **Papaki**, in the hosting plan's DNS zone editor (Plesk). The website records are:
 
 | Name | Type | Value |
 |---|---|---|
-| `spoovio.com` | A | `217.197.84.141` |
-| `spoovio.com` | AAAA | `2a0a:4580:103f:c0de::2` |
-| `www` | CNAME | `codeberg.page.` |
-| `_git-pages-repository` | TXT | repository authorisation (also one for `_git-pages-repository.www`) |
+| `spoovio.com` | A | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `spoovio.com` | AAAA | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| `www` | CNAME | `spoovio.github.io.` |
+| `viz` | CNAME | `spoovio.github.io.` (the viz repository) |
+| `_github-pages-challenge-spoovio` | TXT | GitHub domain verification |
 
 ### Email
 
@@ -253,7 +258,7 @@ Email is on **Proton** and was not affected by the move. Never change or delete:
 The DNS zone lives inside the hosting plan, so cancelling it deletes every record, email included.
 
 1. Move DNS first, to Papaki's free DNS service or to Cloudflare.
-2. Recreate **every** record there, including Proton, Brevo, Google, `_atproto`, any subdomains and the Codeberg records above.
+2. Recreate **every** record there, including Proton, Brevo, Google, `_atproto`, any subdomains and the GitHub records above.
 3. Check that email and the site still work.
 4. Only then cancel the hosting. Keep the domain registration itself.
 
