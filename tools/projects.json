@@ -3,13 +3,6 @@
   "projects": [
     {
       "kind": "interactive",
-      "title": "Blackout series: Data centres in Europe",
-      "client": "Investigate Europe & Reporters United",
-      "subcategory": "chart",
-      "url": "https://viz.spoovio.com/ie-data-centres/"
-    },
-    {
-      "kind": "interactive",
       "title": "PFAS in the groundwater around Elliniko",
       "client": "Reporters United",
       "subcategory": "chart",
