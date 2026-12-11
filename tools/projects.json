@@ -6,7 +6,8 @@
       "title": "Observatory for the Wiretapping Trial",
       "client": "Reporters United",
       "url": "https://ypoklopes.gr/",
-      "cover": "ypoklopes.png"
+      "cover": "ypoklopes.png",
+      "featured": 1
     },
     {
     "kind": "interactive",
@@ -35,7 +36,7 @@
       "client": "Investigate Europe",
       "url": "https://www.investigate-europe.eu/posts/electrocutions-mental-terror-and-withheld-wages-the-exploited-workers-building-europes-data-centres",
       "cover": "Data-centres-workers.jpg",
-      "featured": 1
+      "featured": 2
     },
     {
       "kind": "design",
@@ -44,7 +45,7 @@
       "url": "https://www.investigate-europe.eu/themes/investigations/rearming-europe",
       "cover": "Rearm-cover.jpg",
       "cover_source": "https://spoovio.com/wp-content/uploads/2026/10/Rearm-cover.jpg",
-      "featured": 2
+      "featured": 3
     },
     {
       "kind": "design",
@@ -53,7 +54,7 @@
       "url": "https://www.investigate-europe.eu/posts/revealed-european-universities-struggle-to-cut-out-israeli-research-partners",
       "cover": "IE-Universities-Israel-1-1.webp",
       "cover_source": "https://spoovio.com/wp-content/uploads/2026/09/IE-Universities-Israel-1-1.webp",
-      "featured": 4
+      "featured": 5
     },
     {
       "kind": "design",
@@ -214,7 +215,7 @@
       "url": "https://www.climatechangenews.com",
       "cover": "CHN.png",
       "cover_source": "https://spoovio.com/wp-content/uploads/2025/12/CHN.png",
-      "featured": 3
+      "featured": 4
     },
     {
       "kind": "web",
@@ -222,8 +223,7 @@
       "client": "Arena for Journalism in Europe",
       "url": "https://foreverpollution.eu",
       "cover": "FPP.png",
-      "cover_source": "https://spoovio.com/wp-content/uploads/2025/01/FPP.png",
-      "featured": 6
+      "cover_source": "https://spoovio.com/wp-content/uploads/2025/01/FPP.png"
     },
     {
       "kind": "web",
@@ -311,7 +311,7 @@
       "url": "https://www.lighthousereports.com/backlight/",
       "cover": "Backlight-1.jpg",
       "cover_source": "https://spoovio.com/wp-content/uploads/2024/02/Backlight-1.jpg",
-      "featured": 5
+      "featured": 6
     },
     {
       "kind": "podcast",
