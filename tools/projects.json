@@ -2,6 +2,13 @@
   "_help": "Edit this list, then run: python3 tools/build.py   (kinds: design, web, video, podcast; featured 1-6 = homepage order; \"hidden\": true keeps a project out of the site)",
   "projects": [
     {
+      "kind": "web",
+      "title": "Observatory for the Wiretapping Trial",
+      "client": "Reporters United",
+      "url": "https://ypoklopes.gr/",
+      "cover": "ypoklopes.png"
+    },
+    {
     "kind": "interactive",
     "title": "Blackout series: Data centres in Europe",
     "client": "Investigate Europe & Reporters United",
